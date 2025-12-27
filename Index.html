@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonathan Tutoriales - Accesibilidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .section-content {
+            display: none;
+        }
+        .section-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .focus-ring:focus {
+            outline: 3px solid #2563eb;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans leading-relaxed">
+
+    <!-- Encabezado Principal -->
+    <header class="bg-blue-700 text-white py-10 shadow-lg">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-3">Jonathan Tutoriales</h1>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">Tecnología inclusiva y tutoriales especializados para usuarios de Jieshuo.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-10 max-w-3xl">
+        
+        <!-- Introducción -->
+        <section class="mb-12 bg-white p-8 rounded-2xl shadow-sm border-l-8 border-blue-600">
+            <h2 class="text-2xl font-bold mb-4 text-blue-800">Bienvenidos al Canal</h2>
+            <p class="text-gray-700 text-lg">
+                Este espacio está dedicado a la comunidad de personas con discapacidad visual. Nuestra misión es facilitar la interacción con dispositivos móviles, ofreciendo guías paso a paso sobre el uso del lector de pantalla <strong>Jieshuo</strong> y herramientas personalizadas para mejorar tu autonomía digital.
+            </p>
+        </section>
+
+        <!-- Sección de Plugins -->
+        <section class="mb-6">
+            <button onclick="toggleSection('plugins')" class="w-full text-left bg-white p-5 rounded-xl shadow-md flex justify-between items-center hover:bg-gray-50 transition-all focus-ring border border-gray-100" aria-expanded="false" id="btn-plugins">
+                <span class="text-2xl font-bold text-gray-800">Plugins</span>
+                <span id="icon-plugins" class="text-blue-600 font-mono text-2xl">▼</span>
+            </button>
+            <div id="plugins" class="section-content mt-2 p-6 bg-white rounded-xl shadow-inner border border-gray-200">
+                <div class="bg-blue-50 p-6 rounded-lg border border-blue-100 mb-4">
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">Generador de contraseñas accesible</h3>
+                    <p class="text-gray-700 mb-4">
+                        Este es un plugin creado por <strong>Jonathan</strong> específicamente para el lector de pantalla Jieshuo. Permite generar contraseñas seguras y aleatorias de forma totalmente accesible, facilitando la seguridad en tus cuentas sin complicaciones.
+                    </p>
+                    <!-- Enlace de descarga -->
+                    <a href="Generador de contraseñas, creado por jonathan. _20251225003145.ppk" download class="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition transform active:scale-95 focus-ring">
+                        Descargar Plugin (.ppk)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Temas de Sonidos -->
+        <section class="mb-6">
+            <button onclick="toggleSection('sonidos')" class="w-full text-left bg-white p-5 rounded-xl shadow-md flex justify-between items-center hover:bg-gray-50 transition-all focus-ring border border-gray-100" aria-expanded="false" id="btn-sonidos">
+                <span class="text-2xl font-bold text-gray-800">Temas de sonidos</span>
+                <span id="icon-sonidos" class="text-blue-600 font-mono text-2xl">▼</span>
+            </button>
+            <div id="sonidos" class="section-content mt-2 p-6 bg-white rounded-xl shadow-inner border border-gray-200">
+                <p class="italic text-gray-500 text-center">Próximamente compartiremos paquetes de sonidos optimizados aquí.</p>
+            </div>
+        </section>
+
+        <!-- Sección Acerca de -->
+        <section class="mb-12">
+            <button onclick="toggleSection('acerca')" class="w-full text-left bg-white p-5 rounded-xl shadow-md flex justify-between items-center hover:bg-gray-50 transition-all focus-ring border border-gray-100" aria-expanded="false" id="btn-acerca">
+                <span class="text-2xl font-bold text-gray-800">Acerca de</span>
+                <span id="icon-acerca" class="text-blue-600 font-mono text-2xl">▼</span>
+            </button>
+            <div id="acerca" class="section-content mt-2 p-6 bg-white rounded-xl shadow-inner border border-gray-200">
+                <p class="text-gray-700 text-lg leading-relaxed">
+                    <strong>Jonathan Tutoriales</strong> se basa en ayudar a las personas con discapacidad visual a interactuar mejor con sus teléfonos apoyándose en el lector de pantalla Jieshuo. Nos enfocamos en soluciones prácticas que rompen barreras digitales.
+                </p>
+            </div>
+        </section>
+
+        <!-- Botón de Contacto y Formulario -->
+        <section class="text-center bg-blue-50 py-12 rounded-3xl border border-blue-100 shadow-sm px-4">
+            <h2 class="text-3xl font-bold mb-6">¿Necesitas ayuda?</h2>
+            <button id="show-contact-btn" onclick="toggleSection('form-contacto')" class="bg-green-600 text-white px-10 py-4 rounded-full text-xl font-bold shadow-xl hover:bg-green-700 transition transform hover:scale-105 focus-ring">
+                Contáctame
+            </button>
+
+            <div id="form-contacto" class="section-content mt-8 text-left bg-white p-8 rounded-2xl shadow-2xl border border-gray-200 max-w-lg mx-auto">
+                <h3 class="text-2xl font-bold mb-6 text-center text-gray-800">Enviar un mensaje</h3>
+                <form id="contactForm" class="space-y-5">
+                    <div>
+                        <label for="tel" class="block text-sm font-semibold text-gray-700 mb-1">Número de teléfono (Cuba)</label>
+                        <div class="flex">
+                            <span class="inline-flex items-center px-4 rounded-l-xl border border-r-0 border-gray-300 bg-gray-100 text-gray-600 font-bold">
+                                +53
+                            </span>
+                            <input type="tel" id="tel" name="tel" placeholder="5XXXXXXX" required class="flex-1 block w-full rounded-none rounded-r-xl border-gray-300 border p-3 focus-ring text-lg" aria-label="Número de teléfono cubano">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-1">Correo electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="usuario@ejemplo.com" required class="w-full border border-gray-300 rounded-xl p-3 focus-ring text-lg">
+                    </div>
+
+                    <div>
+                        <label for="mensaje" class="block text-sm font-semibold text-gray-700 mb-1">Tu mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="4" placeholder="¿En qué puedo ayudarte?" required class="w-full border border-gray-300 rounded-xl p-3 focus-ring text-lg"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition shadow-lg focus-ring text-lg">
+                        Enviar mensaje
+                    </button>
+                </form>
+                <div id="success-msg" class="hidden mt-6 p-4 bg-green-100 text-green-800 rounded-xl text-center font-bold animate-pulse">
+                    ¡Gracias! Mensaje enviado correctamente.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-gray-900 text-white py-10 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-lg font-medium">&copy; <span id="year"></span> Jonathan Tutoriales</p>
+            <p class="text-sm text-gray-500 mt-2">Dedicado a la accesibilidad universal y la comunidad Jieshuo.</p>
+            <div class="mt-4 pt-4 border-t border-gray-800 text-xs opacity-40">
+                Copyright &copy; Reservados todos los derechos.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function toggleSection(id) {
+            const section = document.getElementById(id);
+            const btn = document.getElementById('btn-' + id) || document.getElementById('show-contact-btn');
+            const icon = document.getElementById('icon-' + id);
+            
+            const isActive = section.classList.contains('active');
+            
+            // Cerrar otras secciones abiertas (opcional, para limpieza)
+            if (!isActive) {
+                document.querySelectorAll('.section-content').forEach(s => {
+                    if(s.id !== id) s.classList.remove('active');
+                });
+                document.querySelectorAll('[id^="icon-"]').forEach(i => i.textContent = '▼');
+            }
+
+            if (isActive) {
+                section.classList.remove('active');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+                if (icon) icon.textContent = '▼';
+            } else {
+                section.classList.add('active');
+                if (btn) btn.setAttribute('aria-expanded', 'true');
+                if (icon) icon.textContent = '▲';
+                
+                // Scroll suave al abrir el formulario
+                if (id === 'form-contacto') {
+                    setTimeout(() => {
+                        section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 100);
+                }
+            }
+        }
+
+        document.getElementById('contactForm').onsubmit = function(e) {
+            e.preventDefault();
+            const successMsg = document.getElementById('success-msg');
+            successMsg.classList.remove('hidden');
+            
+            // Simulación de carga
+            const btn = this.querySelector('button');
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+
+            setTimeout(() => {
+                this.reset();
+                btn.disabled = false;
+                btn.textContent = 'Enviar mensaje';
+                setTimeout(() => successMsg.classList.add('hidden'), 5000);
+            }, 1500);
+        };
+    </script>
+</body>
+</html>
